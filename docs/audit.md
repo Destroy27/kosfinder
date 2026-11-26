@@ -10,3 +10,4 @@ Pemeriksaan terhadap `docs/PRD.md`, `AGENTS.md`, dan seluruh kode. **Tidak ada k
 | 4 | Filter dilakukan di aplikasi setelah `fetchAll()`. Jika dataset > 50 kos, semua baris tetap diunduh. | Rendah |  | Sesuai K3 (scope v1). Perlu pagination di versi berikutnya. |
 | 5 | `flutter create` menghasilkan test `MyApp` yang tidak ada; analyze gagal sebelum diganti. | Rendah |  | Sudah diperbaiki: `test/widget_test.dart` kini menguji halaman About. |
 | 6 | Tidak ada key/service_role/password di repository. `.env` dan `.env.*` masuk `.gitignore`. | — |  | Tetap dipertahankan; periksa lagi sebelum rilis. |
+| 7 | Build release gagal karena cache Kotlin inkremental tidak bisa ditutup (pub cache di C:, project di D:). | Sedang |  | Sudah diperbaiki: `kotlin.incremental=false` di `android/gradle.properties`. `flutter build apk --release` berhasil. |
