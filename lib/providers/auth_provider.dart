@@ -49,7 +49,7 @@ class AuthProvider extends ChangeNotifier {
       _notice = null;
       return true;
     } catch (error) {
-      _error =friendlyAuthError(error);
+      _error = friendlyAuthError(error);
       return false;
     } finally {
       _finish();

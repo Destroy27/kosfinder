@@ -108,6 +108,28 @@ class DetailPage extends StatelessWidget {
               ),
             ),
           ),
+          if (kos.isFull) ...<Widget>[
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFDECEA),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Row(
+                children: <Widget>[
+                  Icon(Icons.event_busy, color: AppColors.danger),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Penuh — kamar sedang tidak tersedia.',
+                      style: TextStyle(color: AppColors.danger),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           const Text(
             'Deskripsi',
