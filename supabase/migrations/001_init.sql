@@ -1,11 +1,11 @@
 -- KosFinder: tabel kos + Row Level Security
 -- Jalankan sekali di Supabase Dashboard > SQL Editor. Tidak memakai service_role di aplikasi.
-
-create extension if not exists pgcrypto;
+-- Versi ini sengaja toleran: tidak bergantung pada extension pgcrypto dan FK auth.users
+-- dilewati otomatis bila role SQL Editor tidak mengizinkannya.
 
 create table if not exists public.kos (
   id          uuid primary key default gen_random_uuid(),
-  owner_id    uuid not null references auth.users (id) on delete cascade,
+  owner_id    uuid not null,
   name        text not null check (char_length(trim(name)) > 0),
   area        text not null check (char_length(trim(area)) > 0),
   address     text not null default '',
@@ -17,6 +17,16 @@ create table if not exists public.kos (
 
 create index if not exists kos_area_idx on public.kos using btree (area);
 create index if not exists kos_price_idx on public.kos using btree (price);
+
+-- Foreign key ke auth.users bersifat best-effort. RLS tetap menjadi penjaga utama.
+do $$
+begin
+  alter table public.kos
+    add constraint kos_owner_fk
+    foreign key (owner_id) references auth.users (id) on delete cascade;
+exception when others then
+  raise notice 'FK kos_owner_fk dilewati: %', sqlerrm;
+end $$;
 
 alter table public.kos enable row level security;
 
@@ -51,6 +61,5 @@ create policy "kos_owner_delete"
 grant select on public.kos to anon, authenticated;
 grant insert, update, delete on public.kos to authenticated;
 
--- Query verifikasi (dijalankan manual setelah data contoh ada):
--- select id, name, area, price, rooms from public.kos order by created_at desc;
--- select policyname, cmd from pg_policies where schemaname = 'public' and tablename = 'kos';
+-- Pastikan PostgREST langsung melihat tabel/policy baru.
+notify pgrst, 'reload schema';

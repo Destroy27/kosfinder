@@ -14,7 +14,7 @@
 `Startup` → (`Home` | `Login` → `Register`). `Home` → `Detail` → `Form` (jika pemilik). `Home` → `Form` (FAB). `Home` → `About`. Pencari yang belum login tetap masuk `Home`.
 
 ## Database
-Tabel `kos`: `id uuid` (default `gen_random_uuid()`), `owner_id uuid` (FK `auth.users`), `name text`, `area text`, `address text`, `price integer CHECK (price > 0)`, `description text`, `rooms integer CHECK (rooms >= 0)`, `created_at timestamptz`. Harga bertipe **angka**, bukan teks.
+Tabel `kos`: `id uuid` (default `gen_random_uuid()`), `owner_id uuid` (FK ke `auth.users` bersifat best-effort; tetap dijaga RLS), `name text`, `area text`, `address text`, `price integer CHECK (price > 0)`, `description text`, `rooms integer CHECK (rooms >= 0)`, `created_at timestamptz`. Harga bertipe **angka**, bukan teks.
 
 RLS: SELECT untuk `anon` + `authenticated`; INSERT hanya dengan `owner_id = auth.uid()`; UPDATE/DELETE hanya jika `owner_id = auth.uid()` (USING dan WITH CHECK). Tidak ada policy admin.
 
