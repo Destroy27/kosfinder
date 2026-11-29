@@ -23,8 +23,8 @@ foreach ($key in @('SUPABASE_URL', 'SUPABASE_ANON_KEY')) {
 }
 
 $defines = @(
-  '--dart-define=SUPABASE_URL=' + $values['SUPABASE_URL'],
-  '--dart-define=SUPABASE_ANON_KEY=' + $values['SUPABASE_ANON_KEY']
+  ('--dart-define=SUPABASE_URL=' + $values['SUPABASE_URL']),
+  ('--dart-define=SUPABASE_ANON_KEY=' + $values['SUPABASE_ANON_KEY'])
 )
 
 & flutter build apk --release @defines
