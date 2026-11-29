@@ -73,7 +73,7 @@ Uji manual wajib sesuai [`docs/test-plan.md`](docs/test-plan.md), terutama **TP1
 ```powershell
 .\tools\build_apk.ps1
 ```
-APK ada di `build/app/outputs/flutter-apk/app-release.apk`. Jika build release gagal karena signing, gunakan `--debug` dan catat alasannya di catatan rilis. APK **tidak** di-commit; unggah ke GitHub Releases `v0.1.0`.
+APK ada di `build/app/outputs/flutter-apk/app-release.apk`. APK **tidak** di-commit. Rilis `v0.1.0` sudah dipublikasikan di https://github.com/Destroy27/kosfinder/releases/tag/v0.1.0 (unduhan langsung: https://github.com/Destroy27/kosfinder/releases/download/v0.1.0/app-release.apk).
 
 ## 6. Batasan
 - Filter dilakukan di aplikasi setelah mengambil seluruh baris; cocok untuk dataset kecil, perlu pagination jika besar.
