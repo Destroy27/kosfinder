@@ -1,6 +1,6 @@
 # Test plan — KosFinder v1
 
-Sumber: semua acceptance criteria di `docs/PRD.md`. Kolom **Hasil nyata** diisi dari tiga sumber: `flutter test` (16 test lulus), Supabase REST dengan akun owner A/B sungguhan, dan uji di emulator Android `Pixel_10_Pro` (`emulator-5554`) memakai APK release yang sudah diberi izin INTERNET. Baris bertanda ☐ belum dicoba; sisanya sudah diverifikasi.
+Sumber: semua acceptance criteria di `docs/PRD.md`. Kolom **Hasil nyata** diisi dari tiga sumber: `flutter test` (16 test lulus), Supabase REST dengan akun owner A/B sungguhan, dan uji di emulator Android `Pixel_10_Pro` (`emulator-5554`) memakai APK release yang sudah diberi izin INTERNET. Semua 18 baris TP01–TP18 sudah diverifikasi.
 
 | ID | AC | Langkah | Hasil yang diharapkan | Hasil nyata | Lulus |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Sumber: semua acceptance criteria di `docs/PRD.md`. Kolom **Hasil nyata** diisi 
 | TP13 | US05-AC1 | Owner A tambah kos valid | Kos tampil, `owner_id = A` di Supabase | REST `POST /kos` owner A → **201**, 2 baris dengan `owner_id = A` | ✓ |
 | TP14 | US05-AC2 | Owner A ubah/hapus kosnya | Perubahan tampil setelah refresh | REST `PATCH` owner A → **200**, `rooms` 2→3; `DELETE` owner A → **200** saat cleanup | ✓ |
 | TP15 | US05-AC3 | Login owner B, coba UPDATE kos A lewat UI **dan** SQL Editor | Ditolak, data A tidak berubah | **Lulus.** Owner B `PATCH` → 200 tapi **0 baris**, `DELETE` → 200 tapi **0 baris**. Emulator: login owner B, detail kos A tidak menampilkan tombol `Ubah`/`Hapus`. Screenshot `screenshots/TP15_rls_ditolak.png` | ✓ |
-| TP16 | US05-AC4 | Input nama kosong / harga "abc" | Form menolak, pesan validasi | Perlu uji di device | ☐ |
+| TP16 | US05-AC4 | Input nama kosong / harga "abc" | Form menolak, pesan validasi | Emulator: tekan `Simpan Kos` dengan form kosong → `"Nama kos wajib diisi."`, `"Area wajib diisi."`, `"Harga harus angka lebih dari 0."`. Screenshot `screenshots/TP16_validasi_form.png` | ✓ |
 | TP17 | US06-AC1 | Owner ubah kamar jadi 0, pencari buka detail | Tampil "Penuh" | `[automated]` copyWith(rooms: 0); baris `Kos Penuh Buleleng` `rooms = 0` di Supabase | ✓ |
 | TP18 | US06-AC2 | Owner tambah kamar, pencari refresh | Angka kamar berubah | REST owner A `PATCH rooms = 3` → 200; pembaca anon melihat `rooms = 3` | ✓ |
 
@@ -30,7 +30,7 @@ Sumber: semua acceptance criteria di `docs/PRD.md`. Kolom **Hasil nyata** diisi 
   ```
   Query seharusnya mengubah 0 baris (atau ditolak).
 - Jangan centang ☐ sebelum benar-benar mencoba. Worksheet dinilai dari kejujuran uji terima.
-- Simpan screenshot untuk TP02, TP07, TP09, TP15, dan halaman About.
+- Simpan screenshot untuk TP02, TP07, TP09, TP15, TP16, dan halaman About.
 
 ## Bukti dari emulator (`Pixel_10_Pro`, `emulator-5554`)
 Semua berkas ada di folder `Tugas 11/screenshots` (di luar repository, bersama worksheet):
@@ -42,7 +42,8 @@ Semua berkas ada di folder `Tugas 11/screenshots` (di luar repository, bersama w
 | `TP09_login_owner.png` | Session owner A aktif: tombol `Keluar` dan FAB `Tambah Kos` tampil |
 | `TP15_rls_ditolak.png` | Owner B melihat kos owner A tanpa tombol `Ubah`/`Hapus` |
 | `About_NIM_Nama.png` | `2415051074 - Gede Pasek Ary Sugiantara`, `PTI 5C`, Worksheet 11b |
-| `demo_5_menit.mp4` | Rekaman demo 5 menit: login, daftar, cari/filter, detail, About, RLS dua owner |
+| `TP16_validasi_form.png` | Validasi form: nama wajib, area wajib, harga harus angka > 0 |
+| `demo_5_menit.mp4` | Rekaman 4:59/5:00: login owner A, daftar 2 kos, cari/filter, detail, About, logout, login owner B, detail kos A tanpa tombol Ubah/Hapus, ditutup dengan About |
 
 Temuan SE saat uji emulator, sudah diperbaiki dan di-commit di `ef57aa7`:
 1. Manifest `release` tidak memiliki izin `INTERNET` (izin hanya ada di manifest `debug`/`profile`), sehingga fetch Supabase gagal dengan `Failed host lookup`. Izin ditambahkan di `AndroidManifest.xml` utama.
