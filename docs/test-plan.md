@@ -43,7 +43,7 @@ Semua berkas ada di folder `Tugas 11/screenshots` (di luar repository, bersama w
 | `TP15_rls_ditolak.png` | Owner B melihat kos owner A tanpa tombol `Ubah`/`Hapus` |
 | `About_NIM_Nama.png` | `2415051074 - Gede Pasek Ary Sugiantara`, `PTI 5C`, Worksheet 11b |
 | `TP16_validasi_form.png` | Validasi form: nama wajib, area wajib, harga harus angka > 0 |
-| `demo_5_menit.mp4` | Rekaman 5:00, mencakup kelima poin skrip demo: (1) pencari melihat daftar 2 kos dan detail, (2) cari area Singaraja + filter ≤ Rp2 jt, (3) owner A login lalu tambah `KosDemoVideo` (Rp750.000, 0 kamar → Penuh), (4) owner B melihat detail kos A tanpa tombol Ubah/Hapus, (5) halaman bukti 22 commit + AC `US05-AC3` beserta test `kos_provider_test.dart` |
+| `demo_5_menit.mp4` | Rekaman 5:00, mencakup kelima poin skrip demo: (1) pencari melihat daftar 2 kos dan detail, (2) cari area Singaraja + filter ≤ Rp2 jt, (3) owner A login lalu tambah `KosDemoVideo` (Rp750.000, 0 kamar → Penuh), (4) owner B melihat detail kos A tanpa tombol Ubah/Hapus, (5) halaman bukti 22 commit + AC `US05-AC3` beserta test `kos_provider_test.dart`. Tautan video: https://drive.google.com/file/d/1R5aGSF-7BNYOx2ku87pPbB92TChGweAH/view?usp=drive_link |
 
 Temuan SE saat uji emulator, sudah diperbaiki dan di-commit di `ef57aa7`:
 1. Manifest `release` tidak memiliki izin `INTERNET` (izin hanya ada di manifest `debug`/`profile`), sehingga fetch Supabase gagal dengan `Failed host lookup`. Izin ditambahkan di `AndroidManifest.xml` utama.
